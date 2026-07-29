@@ -1,0 +1,96 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - UsedBookMarket</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="left">
+            <button class="hamburger" id="btnMenu" type="button">☰</button>
+            <a class="logo" asp-controller="Home" asp-action="Index">UsedBookMarket</a>
+        </div>
+
+        <div class="right">
+            <a class="iconlink" asp-controller="Cart" asp-action="Index">Cart</a>
+
+            @if (SignInManager.IsSignedIn(User))
+            {
+                <div class="profileBox">
+                    <button class="profileBtn" id="btnProfile" type="button">Profile ▾</button>
+                    <div class="profileDropdown" id="profileDropdown">
+                        <a asp-area="Identity" asp-page="/Account/Manage/Index">Personal Info</a>
+                        <a asp-controller="Orders" asp-action="OrderHistory">Order History</a>
+                        <a asp-controller="Orders" asp-action="SellingHistory">Selling History</a>
+                        <a asp-controller="Sell" asp-action="Create">Sell a Book</a>
+                        <form asp-area="Identity" asp-page="/Account/Logout" method="post">
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin Panel</a>
+                            }
+
+                            <button class="linkBtn" type="submit">Logout</button>
+                        </form>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <a class="iconlink" asp-area="Identity" asp-page="/Account/Login">Login</a>
+                <a class="iconlink" asp-area="Identity" asp-page="/Account/Register">Sign up</a>
+            }
+        </div>
+    </header>
+
+    <aside class="sideMenu" id="sideMenu">
+        <div class="sideTop">
+            @if (SignInManager.IsSignedIn(User))
+            {
+                <div class="sideProfile">
+                    <div class="avatar">👤</div>
+                    <div>
+                        <div class="sideName">@User.Identity!.Name</div>
+                        <div class="sideSub">Welcome back</div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="sideProfile">
+                    <div class="avatar">👤</div>
+                    <div>
+                        <div class="sideName">Guest</div>
+                        <div class="sideSub">
+                            <a asp-area="Identity" asp-page="/Account/Login">Login</a> /
+                            <a asp-area="Identity" asp-page="/Account/Register">Sign up</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="sideLinks">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <a asp-controller="Sell" asp-action="MyListings">My Listings</a>
+            <a asp-controller="Orders" asp-action="OrderHistory">Order History</a>
+            <a asp-controller="Orders" asp-action="SellingHistory">Selling History</a>
+            <a asp-controller="Sell" asp-action="Create">Sell a Book</a>
+            <a href="#">About</a>
+            <a href="#">Help</a>
+        </div>
+    </aside>
+
+    <main class="container">
+        @RenderBody()
+    </main>
+
+    <script src="~/js/site.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

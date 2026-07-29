@@ -1,0 +1,41 @@
+﻿@model List<UsedBookMarket.Models.Book>
+@{
+    ViewData["Title"] = "Pending Books";
+}
+
+<h2 class="sectionTitle">Pending Books Approval</h2>
+
+@if (!Model.Any())
+{
+    <div class="empty">No pending books.</div>
+}
+else
+{
+    foreach (var b in Model)
+    {
+        <div class="orderCard">
+            <div class="orderHead">
+                <div><strong>@b.Title</strong> — @b.Author</div>
+                <div>৳@b.Price (@(b.IsNegotiable ? "Negotiable" : "Fixed"))</div>
+            </div>
+            <div class="orderSub">
+                <div>Category: @b.Category?.Name</div>
+                <div>Posted: @b.CreatedAt.ToLocalTime()</div>
+            </div>
+
+            <div style="margin-top:10px; display:flex; gap:10px;">
+                <form asp-area="Admin" asp-controller="Dashboard" asp-action="Approve" method="post">
+                    <input type="hidden" name="id" value="@b.Id" />
+                    <button class="btn" type="submit">Approve</button>
+                </form>
+
+                <form asp-area="Admin" asp-controller="Dashboard" asp-action="Reject" method="post">
+                    <input type="hidden" name="id" value="@b.Id" />
+                    <button class="btnSmall danger" type="submit">Reject/Delete</button>
+                </form>
+
+                <a class="btn btnOutline" asp-controller="Books" asp-action="Details" asp-route-id="@b.Id">View</a>
+            </div>
+        </div>
+    }
+}

@@ -1,0 +1,27 @@
+﻿@model List<UsedBookMarket.Models.OrderItem>
+@{
+    ViewData["Title"] = "Selling History";
+}
+
+<h2 class="sectionTitle">Selling History</h2>
+
+@if (!Model.Any())
+{
+    <div class="empty">No sold books yet.</div>
+}
+else
+{
+    foreach (var i in Model)
+    {
+        <div class="orderCard">
+            <div class="orderHead">
+                <div><strong>@i.Book?.Title</strong></div>
+                <div>Sold on: @i.Order?.CreatedAt.ToLocalTime()</div>
+            </div>
+            <div class="orderSub">
+                <div>Qty: @i.Quantity</div>
+                <div>Earned: ৳@(i.UnitPrice* i.Quantity)</div>
+            </div>
+        </div>
+    }
+}

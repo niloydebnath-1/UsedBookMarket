@@ -1,0 +1,30 @@
+﻿@model List<UsedBookMarket.Models.Category>
+@{
+    ViewData["Title"] = "Manage Categories";
+    var err = TempData["Err"] as string;
+}
+
+<h2 class="sectionTitle">Manage Categories</h2>
+
+@if (!string.IsNullOrWhiteSpace(err))
+{
+    <div class="warnBox">@err</div>
+}
+
+<div class="orderCard">
+    <form asp-area="Admin" asp-controller="Categories" asp-action="Create" method="post" style="display:flex; gap:10px;">
+        <input name="name" placeholder="New category name..." style="flex:1; padding:10px; border-radius:12px; border:1px solid #ddd;" />
+        <button class="btn" type="submit">Add</button>
+    </form>
+</div>
+
+@foreach (var c in Model)
+{
+    <div class="orderCard" style="display:flex; justify-content:space-between; align-items:center;">
+        <div><strong>@c.Name</strong></div>
+        <form asp-area="Admin" asp-controller="Categories" asp-action="Delete" method="post">
+            <input type="hidden" name="id" value="@c.Id" />
+            <button class="btnSmall danger" type="submit">Delete</button>
+        </form>
+    </div>
+}

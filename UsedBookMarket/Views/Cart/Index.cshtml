@@ -1,0 +1,56 @@
+﻿@model List<UsedBookMarket.Models.CartItem>
+@{
+    ViewData["Title"] = "Cart";
+    decimal total = 0;
+}
+
+<h2 class="sectionTitle">Cart</h2>
+
+@if (!Model.Any())
+{
+    <div class="empty">Your cart is empty.</div>
+}
+else
+{
+    <div class="cartList">
+        @foreach (var item in Model)
+        {
+            var line = (item.Book?.Price ?? 0) * item.Quantity;
+            total += line;
+
+            <div class="cartItem">
+                <img src="@item.Book?.ImagePath" alt="book" />
+                <div class="cartInfo">
+                    <div class="title">@item.Book?.Title</div>
+                    <div class="author">@item.Book?.Author</div>
+                    <div class="price">৳@item.Book?.Price</div>
+
+                    <div class="qtyRow">
+                        <form asp-action="Update" method="post" class="qtyForm">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button type="button" class="qtyBtn" onclick="decQty(@item.Id)">-</button>
+                            <input id="qty_@item.Id" name="qty" value="@item.Quantity" class="qtyInput" />
+                            <button type="button" class="qtyBtn" onclick="incQty(@item.Id)">+</button>
+                            <button class="btnSmall" type="submit">Update</button>
+                        </form>
+
+                        <form asp-action="Remove" method="post">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button class="btnSmall danger" type="submit">Remove</button>
+                        </form>
+                    </div>
+
+                    <div class="lineTotal">Line total: ৳@line</div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="cartSummary">
+        <div class="sumRow">
+            <span>Total</span>
+            <strong>৳@total</strong>
+        </div>
+        <a class="btn" asp-controller="Orders" asp-action="Checkout">Proceed to Checkout</a>
+    </div>
+}

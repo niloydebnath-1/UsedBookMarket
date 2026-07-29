@@ -1,0 +1,44 @@
+﻿@model List<UsedBookMarket.Models.Book>
+@{
+    ViewData["Title"] = "Home";
+    var categories = ViewBag.Categories as List<UsedBookMarket.Models.Category>;
+    var q = (string)(ViewBag.Query ?? "");
+}
+
+<div class="hero">
+    <form method="get" class="searchBar" asp-controller="Home" asp-action="Index">
+        <input name="q" value="@q" placeholder="Search by title, author, category..." />
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="categoryRow">
+        <span class="catTitle">Categories:</span>
+        @if (categories != null)
+        {
+            foreach (var c in categories)
+            {
+                <a class="catChip" asp-controller="Books" asp-action="Category" asp-route-id="@c.Id">@c.Name</a>
+            }
+        }
+    </div>
+</div>
+
+<h2 class="sectionTitle">Recommended Books</h2>
+
+<div class="grid">
+    @foreach (var b in Model)
+    {
+        <a class="card" asp-controller="Books" asp-action="Details" asp-route-id="@b.Id">
+            <img src="@b.ImagePath" alt="book" />
+            <div class="cardBody">
+                <div class="title">@b.Title</div>
+                <div class="author">@b.Author</div>
+                <div class="meta">
+                    <span>@b.Category?.Name</span>
+                    <span class="price">৳@b.Price</span>
+                </div>
+                <div class="badge">@((b.IsNegotiable) ? "Negotiable" : "Fixed")</div>
+            </div>
+        </a>
+    }
+</div>

@@ -1,0 +1,34 @@
+﻿@model List<UsedBookMarket.Models.Order>
+@{
+    ViewData["Title"] = "Order History";
+}
+
+<h2 class="sectionTitle">Order History</h2>
+
+@if (!Model.Any())
+{
+    <div class="empty">No orders yet.</div>
+}
+else
+{
+    foreach (var o in Model)
+    {
+        <div class="orderCard">
+            <div class="orderHead">
+                <div><strong>Order #@o.Id</strong> — @o.CreatedAt.ToLocalTime()</div>
+                <div><strong>Total:</strong> ৳@o.TotalAmount</div>
+            </div>
+            <div class="orderSub">
+                <div><strong>Payment:</strong> @o.PaymentMethod</div>
+                <div><strong>Address:</strong> @o.DeliveryAddress</div>
+            </div>
+
+            <ul class="orderItems">
+                @foreach (var i in o.Items)
+                {
+                    <li>@i.Book?.Title (x@(i.Quantity)) — ৳@(i.UnitPrice* i.Quantity)</li>
+                }
+            </ul>
+        </div>
+    }
+}

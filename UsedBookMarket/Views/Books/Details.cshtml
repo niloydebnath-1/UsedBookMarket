@@ -1,0 +1,41 @@
+﻿@model UsedBookMarket.Models.Book
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+
+@{
+    ViewData["Title"] = "Book Details";
+}
+
+<div class="details">
+    <div class="detailsLeft">
+        <img class="detailsImg" src="@Model.ImagePath" alt="book" />
+    </div>
+
+    <div class="detailsRight">
+        <h2>@Model.Title</h2>
+        <div class="sub">@Model.Author</div>
+        <div class="priceBig">৳@Model.Price</div>
+        <div class="badge">@((Model.IsNegotiable) ? "Negotiable" : "Non-negotiable")</div>
+        <p class="desc">@Model.Description</p>
+
+        @if (!SignInManager.IsSignedIn(User))
+        {
+            <div class="warnBox">
+                Please <a asp-area="Identity" asp-page="/Account/Login">Login</a> to buy or add to cart.
+            </div>
+        }
+        else
+        {
+            <div class="actions">
+                <form asp-controller="Cart" asp-action="Add" method="post">
+                    <input type="hidden" name="bookId" value="@Model.Id" />
+                    <button class="btn" type="submit">Add to Cart</button>
+                </form>
+
+                <a class="btn btnOutline" asp-controller="Orders" asp-action="Checkout" asp-route-buyNowBookId="@Model.Id">
+                    Buy Now
+                </a>
+            </div>
+        }
+    </div>
+</div>

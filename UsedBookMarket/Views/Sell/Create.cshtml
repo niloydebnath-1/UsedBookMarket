@@ -1,0 +1,44 @@
+﻿@model UsedBookMarket.Models.Book
+@{
+    ViewData["Title"] = "Sell a Book";
+    var categories = ViewBag.Categories as List<UsedBookMarket.Models.Category>;
+}
+
+<h2 class="sectionTitle">Sell a Book</h2>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="formBox">
+    <label>Title</label>
+    <input asp-for="Title" required />
+
+    <label>Author</label>
+    <input asp-for="Author" required />
+
+    <label>Description</label>
+    <textarea asp-for="Description" required></textarea>
+
+    <label>Price (BDT)</label>
+    <input asp-for="Price" type="number" step="0.01" required />
+
+    <label>Negotiable?</label>
+    <select asp-for="IsNegotiable">
+        <option value="false">Non-Negotiable</option>
+        <option value="true">Negotiable</option>
+    </select>
+
+    <label>Category</label>
+    <select asp-for="CategoryId" required>
+        <option value="">-- Select --</option>
+        @if (categories != null)
+        {
+            foreach (var c in categories)
+            {
+                <option value="@c.Id">@c.Name</option>
+            }
+        }
+    </select>
+
+    <label>Book Image</label>
+    <input type="file" name="imageFile" accept=".jpg,.jpeg,.png,.webp" />
+
+    <button class="btn" type="submit">Post Book</button>
+</form>

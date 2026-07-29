@@ -1,0 +1,72 @@
+﻿@{
+    ViewData["Title"] = "Checkout";
+    var err = TempData["Err"] as string;
+}
+
+<h2 class="sectionTitle">Checkout</h2>
+
+@if (!string.IsNullOrWhiteSpace(err))
+{
+    <div class="warnBox">@err</div>
+}
+
+@if (Model is UsedBookMarket.Models.Book singleBook)
+{
+    <div class="checkoutBox">
+        <div class="checkoutLine">
+            <strong>@singleBook.Title</strong> — ৳@singleBook.Price
+        </div>
+
+        <form asp-action="PlaceOrder" method="post" class="checkoutForm">
+            <input type="hidden" name="buyNowBookId" value="@singleBook.Id" />
+
+            <label>Delivery Address</label>
+            <textarea name="deliveryAddress" required placeholder="House/Road/Area, City..."></textarea>
+
+            <label>Payment Method</label>
+            <select name="paymentMethod">
+                <option value="CashOnDelivery">Cash on Delivery</option>
+                <option value="BkashPlaceholder">bKash (placeholder)</option>
+                <option value="CardPlaceholder">Card (placeholder)</option>
+            </select>
+
+            <button class="btn" type="submit">Place Order</button>
+        </form>
+    </div>
+}
+else
+{
+    var cart = Model as List<UsedBookMarket.Models.CartItem> ?? new();
+    decimal total = 0;
+
+    <div class="checkoutBox">
+        @foreach (var c in cart)
+        {
+            var line = (c.Book?.Price ?? 0) * c.Quantity;
+            total += line;
+            <div class="checkoutLine">
+                <span>@c.Book?.Title (x@(c.Quantity))</span>
+                <strong>৳@line</strong>
+            </div>
+        }
+
+        <div class="checkoutLine totalLine">
+            <span>Total</span>
+            <strong>৳@total</strong>
+        </div>
+
+        <form asp-action="PlaceOrder" method="post" class="checkoutForm">
+            <label>Delivery Address</label>
+            <textarea name="deliveryAddress" required placeholder="House/Road/Area, City..."></textarea>
+
+            <label>Payment Method</label>
+            <select name="paymentMethod">
+                <option value="CashOnDelivery">Cash on Delivery</option>
+                <option value="BkashPlaceholder">bKash (placeholder)</option>
+                <option value="CardPlaceholder">Card (placeholder)</option>
+            </select>
+
+            <button class="btn" type="submit">Place Order</button>
+        </form>
+    </div>
+}

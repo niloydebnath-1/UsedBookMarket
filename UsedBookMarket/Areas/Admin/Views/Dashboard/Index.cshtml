@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h2 class="sectionTitle">Admin Dashboard</h2>
+
+<div class="orderCard">
+    <div><strong>Pending Books:</strong> @ViewBag.PendingCount</div>
+    <div><strong>Total Books:</strong> @ViewBag.TotalBooks</div>
+    <div><strong>Total Users:</strong> @ViewBag.TotalUsers</div>
+
+    <div style="margin-top:12px;">
+        <a class="btn" asp-area="Admin" asp-controller="Dashboard" asp-action="PendingBooks">Approve Pending Books</a>
+        <a class="btn btnOutline" asp-area="Admin" asp-controller="Categories" asp-action="Index">Manage Categories</a>
+        <a class="btn btnOutline" asp-area="Admin" asp-controller="Users" asp-action="Index">Manage Users</a>
+    </div>
+</div>

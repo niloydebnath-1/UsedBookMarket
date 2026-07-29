@@ -1,0 +1,31 @@
+﻿@model List<UsedBookMarket.Models.Book>
+@{
+    ViewData["Title"] = "My Listings";
+}
+
+<h2 class="sectionTitle">My Listings</h2>
+
+@if (!Model.Any())
+{
+    <div class="empty">You haven’t posted any books yet.</div>
+}
+else
+{
+    <div class="grid">
+        @foreach (var b in Model)
+        {
+            <div class="card noLink">
+                <img src="@b.ImagePath" alt="book" />
+                <div class="cardBody">
+                    <div class="title">@b.Title</div>
+                    <div class="author">@b.Author</div>
+                    <div class="meta">
+                        <span>@b.Category?.Name</span>
+                        <span class="price">৳@b.Price</span>
+                    </div>
+                    <div class="badge">@((b.IsSold) ? "SOLD" : (b.IsNegotiable ? "Negotiable" : "Fixed"))</div>
+                </div>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,35 @@
+﻿@model List<Microsoft.AspNetCore.Identity.IdentityUser>
+@{
+    ViewData["Title"] = "Manage Users";
+}
+
+<h2 class="sectionTitle">Manage Users</h2>
+
+@if (!Model.Any())
+{
+    <div class="empty">No users found.</div>
+}
+else
+{
+    foreach (var u in Model)
+    {
+        <div class="orderCard" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+                <div><strong>@u.Email</strong></div>
+                <div style="color:#555;">UserId: @u.Id</div>
+            </div>
+
+            <div style="display:flex; gap:8px;">
+                <form asp-area="Admin" asp-controller="Users" asp-action="MakeAdmin" method="post">
+                    <input type="hidden" name="id" value="@u.Id" />
+                    <button class="btn" type="submit">Make Admin</button>
+                </form>
+
+                <form asp-area="Admin" asp-controller="Users" asp-action="RemoveAdmin" method="post">
+                    <input type="hidden" name="id" value="@u.Id" />
+                    <button class="btnSmall danger" type="submit">Remove Admin</button>
+                </form>
+            </div>
+        </div>
+    }
+}
